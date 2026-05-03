@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Signup{% endblock %}
+
+{% block page_class %}auth-layout{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <div class="panel-header">
+        <p class="eyebrow">Step 2</p>
+        <h1>Create your account</h1>
+        <p>After checking Gmail for the code, enter the code here with a strong password to finish registration.</p>
+    </div>
+
+    <form id="signup-form" class="stack-form">
+        <input name="username" placeholder="Username" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <input name="code" placeholder="6-digit verification code" required>
+        <input name="password" type="password" placeholder="Strong password" required>
+        <button type="submit">Complete Signup</button>
+    </form>
+
+    <div class="status-box" id="status-box">Enter the code from the email to continue.</div>
+    <p class="helper-copy">Password rule: 8+ characters with uppercase, lowercase, number, and special character.</p>
+</section>
+{% endblock %}

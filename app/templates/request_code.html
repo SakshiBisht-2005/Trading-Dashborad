@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Request Verification Code{% endblock %}
+
+{% block page_class %}auth-layout{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <div class="panel-header">
+        <p class="eyebrow">Step 1</p>
+        <h1>Request your verification code</h1>
+        <p>Enter username and Gmail address. The code is sent to the email inbox, so the user can open it on a phone and continue signup.</p>
+    </div>
+
+    <form id="request-code-form" class="stack-form">
+        <input name="username" placeholder="Username" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <button type="submit">Send Verification Code</button>
+    </form>
+
+    <div class="status-box" id="status-box">Ready to send the verification code.</div>
+
+    <p class="helper-copy">
+        In local development mode, the code may also be shown on screen if console email delivery is enabled.
+    </p>
+</section>
+{% endblock %}

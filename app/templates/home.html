@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}TradeView Home{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-copy">
+        <p class="eyebrow">Crypto Tracking Made Simple</p>
+        <h1>Follow prices, verify users by email, and understand market movement quickly.</h1>
+        <p class="hero-text">
+            This app fetches Binance market data, stores history, and shows the trend in a cleaner format with a graph and simple summaries.
+        </p>
+        <div class="hero-actions">
+            <a class="button-link" href="{{ url_for('dashboard.request_code_page') }}">Start Registration</a>
+            <a class="button-link secondary-link" href="{{ url_for('dashboard.dashboard_page') }}">Open Dashboard</a>
+        </div>
+    </div>
+    <div class="spot-grid">
+        <div class="spot-card">
+            <span>Step 1</span>
+            <strong>Request code by email</strong>
+            <p>Users can open the email on their phone and use the code during signup.</p>
+        </div>
+        <div class="spot-card">
+            <span>Step 2</span>
+            <strong>Create account and login</strong>
+            <p>Signup uses code + password. Login uses username + password only.</p>
+        </div>
+        <div class="spot-card">
+            <span>Step 3</span>
+            <strong>Read the market clearly</strong>
+            <p>See latest price, trend direction, range, watchlist, and a simple line graph.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

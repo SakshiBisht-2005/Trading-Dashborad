@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Trading Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero-card compact-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Market Dashboard</p>
+        <h1>Read the market in a simple way</h1>
+        <p class="hero-text">
+            Load a symbol to see the latest price, recent direction, low and high range, and a graph that makes trend changes easier to understand.
+        </p>
+        <div class="dashboard-userbar">
+            <span class="signed-pill">Logged in as {{ current_user.username }}</span>
+            <button id="logout-btn" type="button" class="ghost-btn">Logout</button>
+        </div>
+    </div>
+    <div class="spot-grid">
+        <div class="spot-card">
+            <span>How to read it</span>
+            <strong>Green means upward pressure</strong>
+            <p>Compare the latest price with the first point in the selected history window.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="toolbar">
+        <input id="symbol-input" value="BTCUSDT" placeholder="Symbol">
+        <select id="interval-input">
+            <option value="15m">15 minutes</option>
+            <option value="1h" selected>1 hour</option>
+            <option value="4h">4 hours</option>
+            <option value="1d">1 day</option>
+        </select>
+        <button id="load-market-btn" type="button">Load Market View</button>
+        <button id="watchlist-btn" type="button">Add To Watchlist</button>
+        <button id="refresh-watchlist-btn" type="button" class="secondary-btn">Refresh Watchlist</button>
+    </div>
+
+    <div class="status-box" id="status-box">Choose a symbol and load the market view.</div>
+
+    <section class="summary-grid">
+        <article class="summary-card">
+            <span>Latest Price</span>
+            <strong id="metric-price">-</strong>
+            <p id="metric-time">No data yet</p>
+        </article>
+        <article class="summary-card">
+            <span>Direction</span>
+            <strong id="metric-direction">-</strong>
+            <p id="metric-change">Change will appear here</p>
+        </article>
+        <article class="summary-card">
+            <span>Period Low</span>
+            <strong id="metric-low">-</strong>
+            <p>Lowest close in selected range</p>
+        </article>
+        <article class="summary-card">
+            <span>Period High</span>
+            <strong id="metric-high">-</strong>
+            <p>Highest close in selected range</p>
+        </article>
+    </section>
+
+    <section class="chart-panel">
+        <div class="panel-header">
+            <h2>Trend Graph</h2>
+            <p>A simple line graph of closing prices for the selected time interval.</p>
+        </div>
+        <svg id="history-chart" viewBox="0 0 760 260" preserveAspectRatio="none" class="chart-svg" aria-label="price trend graph">
+            <rect x="0" y="0" width="760" height="260" rx="22" class="chart-bg"></rect>
+            <path id="chart-line" d="" class="chart-line"></path>
+            <path id="chart-area" d="" class="chart-area"></path>
+            <g id="chart-points"></g>
+        </svg>
+        <div class="chart-axis">
+            <span id="chart-start-label">Start</span>
+            <span id="chart-end-label">End</span>
+        </div>
+    </section>
+
+    <section class="data-grid">
+        <article class="mini-panel">
+            <h3>Simple Analysis</h3>
+            <div id="analysis-output" class="analysis-copy">
+                Load data to see a plain-language summary of the market.
+            </div>
+        </article>
+        <article class="mini-panel">
+            <h3>Watchlist</h3>
+            <div id="watchlist-output" class="watchlist-list">
+                Login and refresh to see watchlist items.
+            </div>
+        </article>
+    </section>
+
+    <section class="mini-panel history-panel">
+        <h3>Recent History</h3>
+        <div id="history-output" class="history-table-wrap">
+            No history loaded yet.
+        </div>
+    </section>
+</section>
+{% endblock %}
